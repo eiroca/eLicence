@@ -49,9 +49,9 @@ public class BulkGenerator {
 
   private static final Map<Character, Long> TIME_UNIT = new HashMap<>();
   static {
-    BulkGenerator.TIME_UNIT.put(new Character('a'), new Long((long)365 * 24 * 60 * 60 * 1000));
-    BulkGenerator.TIME_UNIT.put(new Character('m'), new Long((long)30 * 24 * 60 * 60 * 1000));
-    BulkGenerator.TIME_UNIT.put(new Character('d'), new Long((long)1 * 24 * 60 * 60 * 1000));
+    BulkGenerator.TIME_UNIT.put(Character.valueOf('a'), Long.valueOf((long)365 * 24 * 60 * 60 * 1000));
+    BulkGenerator.TIME_UNIT.put(Character.valueOf('m'), Long.valueOf((long)30 * 24 * 60 * 60 * 1000));
+    BulkGenerator.TIME_UNIT.put(Character.valueOf('d'), Long.valueOf((long)1 * 24 * 60 * 60 * 1000));
   }
 
   static SimpleDateFormat expirationFormat = new SimpleDateFormat("yyyy/MM/dd");

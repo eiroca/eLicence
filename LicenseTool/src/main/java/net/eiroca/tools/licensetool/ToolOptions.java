@@ -16,12 +16,13 @@
  **/
 package net.eiroca.tools.licensetool;
 
+import java.io.IOException;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
-import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
+import org.apache.commons.cli.help.HelpFormatter;
 
 public class ToolOptions {
 
@@ -40,8 +41,12 @@ public class ToolOptions {
   }
 
   public static void Help(final Options options) {
-    final HelpFormatter formatter = new HelpFormatter();
-    formatter.printHelp("LicenseTool", options);
+    HelpFormatter formatter = HelpFormatter.builder().get();
+    try {
+      formatter.printHelp("LicenseTool", null, options, null, true);
+    }
+    catch (IOException e) {
+    }
     System.exit(1);
   }
 
