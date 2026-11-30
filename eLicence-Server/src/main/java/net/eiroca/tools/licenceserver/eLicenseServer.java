@@ -27,12 +27,12 @@ public class eLicenseServer {
   static ServerExceptionHandler errorHandler = new ServerExceptionHandler();
 
   public static void main(final String[] args) {
-    Javalin app = Javalin.create(config -> {
+    final Javalin app = Javalin.create(config -> {
       config.jsonMapper(new JavalinJackson());
       config.routes.get("/about", new AboutAction());
       config.routes.exception(Exception.class, eLicenseServer.errorHandler);
     });
     app.start(LicenseServer.getServerPort());
   }
-  
+
 }

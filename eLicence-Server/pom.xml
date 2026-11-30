@@ -29,7 +29,7 @@
               <addBuildEnvironmentEntries>false</addBuildEnvironmentEntries>
               <addClasspath>true</addClasspath>
               <classpathPrefix>libs/</classpathPrefix>
-              <mainClass>net.eiroca.tools.licenceserver.LicenseServer</mainClass>
+              <mainClass>net.eiroca.tools.licenceserver.eLicenseServer</mainClass>
             </manifest>
           </archive>
         </configuration>

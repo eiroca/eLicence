@@ -22,8 +22,9 @@ import io.javalin.http.ExceptionHandler;
 public class ServerExceptionHandler implements ExceptionHandler<Exception> {
 
   @Override
-  public void handle(final Exception e, Context ctx) {
-    ctx.status(600);
+  public void handle(final Exception e, final Context ctx) {
+    ctx.status(500);
+    ctx.result("Internal Server Error");
     e.printStackTrace();
   }
 

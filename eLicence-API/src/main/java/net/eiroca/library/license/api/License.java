@@ -74,7 +74,7 @@ public class License {
   }
 
   public Date getExpirationDate() {
-    DateFormat parser = new SimpleDateFormat(Constants.DATE_FORMAT_STR);
+    final DateFormat parser = new SimpleDateFormat(Constants.DATE_FORMAT_STR);
     return Helper.getDate(getExpiration(), parser, Constants.EXPIRED_DATE);
   }
 
@@ -105,14 +105,18 @@ public class License {
 
   public void validate(final PublicKey publicKey) throws LicenseException {
     if (!features.containsKey(Constants.P_SIGNATURE)) { throw new LicenseException(Constants.MISSING_SIGNATURE); }
-    final String signature = (String)features.remove(Constants.P_SIGNATURE);
-    final String encoded = features.toString();
+    final String signature = features.getProperty(Constants.P_SIGNATURE);
+    final SortedProperties unsigned = new SortedProperties();
+    unsigned.putAll(features);
+    unsigned.remove(Constants.P_SIGNATURE);
+    final String encoded = unsigned.toString();
     try {
       if (!verify(encoded.getBytes(), signature, publicKey)) { throw new LicenseException(Constants.INVALID_SIGNATURE); }
     }
     catch (final Exception e) {
       throw new LicenseException(e);
     }
+    features.remove(Constants.P_SIGNATURE);
     valid = true;
   }
 

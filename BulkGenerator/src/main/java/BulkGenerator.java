@@ -63,6 +63,10 @@ public class BulkGenerator {
   public static void main(final String[] args) {
     final File folder = new File(BulkGenerator.BASEPATH);
     final File[] listOfFiles = folder.listFiles();
+    if (listOfFiles == null) {
+      System.err.println("Products directory not found: " + BulkGenerator.BASEPATH);
+      return;
+    }
     for (final File listOfFile : listOfFiles) {
       if (listOfFile.isDirectory()) {
         final String productName = listOfFile.getName();
@@ -96,6 +100,10 @@ public class BulkGenerator {
     final File folder = new File(templateDir);
     folder.mkdirs();
     final File[] listOfFiles = folder.listFiles();
+    if (listOfFiles == null) {
+      System.err.println("Template directory not found: " + templateDir);
+      return;
+    }
     for (final File listOfFile : listOfFiles) {
       if (listOfFile.isFile()) {
         final String templatePath = listOfFile.getPath();
@@ -149,16 +157,21 @@ public class BulkGenerator {
       else {
         expiration = expiration.trim();
         if (expiration.startsWith("+")) {
-          int endPos = expiration.length();
-          final Character unit = expiration.charAt(expiration.length() - 1);
-          Long unitMS = BulkGenerator.TIME_UNIT.get(unit);
+          String spec = expiration.substring(1).trim();
+          char unit = 'd';
+          if (!spec.isEmpty() && !Character.isDigit(spec.charAt(spec.length() - 1))) {
+            unit = spec.charAt(spec.length() - 1);
+            spec = spec.substring(0, spec.length() - 1).trim();
+          }
+          long amount = 1;
+          if (!spec.isEmpty()) {
+            amount = Helper.getLong(spec, 1);
+          }
+          Long unitMS = BulkGenerator.TIME_UNIT.get(Character.valueOf(unit));
           if (unitMS == null) {
-            unitMS = BulkGenerator.TIME_UNIT.get('d');
+            unitMS = BulkGenerator.TIME_UNIT.get(Character.valueOf('d'));
           }
-          else {
-            endPos--;
-          }
-          final long dur = Helper.getLong(expiration.substring(1, endPos), 1) * unitMS;
+          final long dur = amount * unitMS;
           expiration = BulkGenerator.expirationFormat.format(new Date(now + dur));
           properties.setProperty(BulkGenerator.EXPIRATION_DATE, expiration);
         }

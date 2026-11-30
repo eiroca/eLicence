@@ -16,6 +16,7 @@
  **/
 package net.eiroca.library.license.api;
 
+import java.io.File;
 import java.security.KeyFactory;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -37,6 +38,9 @@ public class EncryptionHelper {
       final KeyPair keyPair = keyGen.generateKeyPair();
       LibFile.writeBytes(publicUri, keyPair.getPublic().getEncoded());
       LibFile.writeBytes(privateUri, keyPair.getPrivate().getEncoded());
+      final File privateKeyFile = new File(privateUri);
+      privateKeyFile.setReadable(true, true);
+      privateKeyFile.setWritable(true, true);
     }
     catch (final Exception e) {
       throw new LicenseException(e);

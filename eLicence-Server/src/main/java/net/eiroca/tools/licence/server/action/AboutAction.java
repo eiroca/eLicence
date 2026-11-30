@@ -26,7 +26,7 @@ public class AboutAction implements Handler {
   private final ServerResponse aboutMe = new ServerResponse(0, LicenseServer.SERVER_APINAME + " " + LicenseServer.SERVER_APIVERS);
 
   @Override
-  public void handle(Context ctx) throws Exception {
+  public void handle(final Context ctx) throws Exception {
     ctx.status(200);
     ctx.json(aboutMe);
   }

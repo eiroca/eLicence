@@ -31,7 +31,7 @@ public class ToolOptions {
   public static Options getOptions() {
     final Options options = new Options();
     options.addOption("h", "help", false, "Help");
-    options.addOption("a", "action", true, "Action (keys, generate, validate)");
+    options.addOption("a", "action", true, "Action (keys, licence, validate); default runs all");
     options.addOption("t", "template", true, "Licence template file");
     options.addOption("l", "license", true, "Licence file");
     options.addOption("p", ToolOptions.PRODUCT, true, "Product Name");
@@ -41,11 +41,11 @@ public class ToolOptions {
   }
 
   public static void Help(final Options options) {
-    HelpFormatter formatter = HelpFormatter.builder().get();
+    final HelpFormatter formatter = HelpFormatter.builder().get();
     try {
       formatter.printHelp("LicenseTool", null, options, null, true);
     }
-    catch (IOException e) {
+    catch (final IOException e) {
     }
     System.exit(1);
   }
