@@ -54,7 +54,7 @@ public class LicenseTool {
       if ("keys".equals(action)) {
         LicenseTool.generateKeys(privateKeyFile, publicKeyFile);
       }
-      else if ("licence".equals(action)) {
+      else if ("license".equals(action)) {
         LicenseTool.createLicense(templateFile, privateKeyFile, licenseFile);
       }
       else if ("validate".equals(action)) {
